@@ -16,7 +16,7 @@ try:
     from PySide import QtCore, QtWidgets
     QtWidgets.QMessageBox.information = staticmethod(lambda *a, **k: log("DIALOG:", a[-1].replace("\n", " | ")[:160]))
     Gui.activateWorkbench("GridfinityStudioWorkbench")
-    from gfstudio import bridge
+    from freecad.gridfinity_studio import bridge
     log("Zugang beim Start aus:", not bridge.instance().running(), "| Datei fehlt:", not os.path.exists(bridge.connection_file()))
     asked = []
     box = QtWidgets.QMessageBox

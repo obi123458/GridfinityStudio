@@ -302,7 +302,7 @@ def duplicate(obj, prefer=None):
             continue
         try:
             setattr(new, name, getattr(obj, name))
-        except Exception:  # noqa: BLE001 - nicht kopierbare Eigenschaft
+        except Exception:  # noqa: BLE001 - nicht kopierbare Eigenschaft  # nosec B110
             pass
     new.Label = obj.Label      # FreeCAD hängt selbst eine Nummer an
     obj.Document.recompute()

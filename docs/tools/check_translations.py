@@ -2,7 +2,7 @@
 """Listet alle Texte der Oberfläche auf, die eine Übersetzung brauchen.
 
 Aufruf:  python3 docs/werkzeuge/texte_sammeln.py
-Gibt die Texte aus, für die in gfstudio/translations.py noch kein
+Gibt die Texte aus, für die in freecad/gridfinity_studio/translations.py noch kein
 englischer Eintrag steht. Ohne Ausgabe ist die Übersetzung vollständig.
 """
 import ast
@@ -11,6 +11,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PKG = os.path.join(ROOT, "freecad", "gridfinity_studio")
 
 
 def consts(node, out):
@@ -33,10 +34,9 @@ def consts(node, out):
 
 def collect():
     found = []
-    files = [os.path.join(ROOT, "gfstudio", n)
-             for n in sorted(os.listdir(os.path.join(ROOT, "gfstudio")))
+    files = [os.path.join(PKG, n)
+             for n in sorted(os.listdir(PKG))
              if n.endswith(".py") and n not in ("translations.py",)]
-    files.append(os.path.join(ROOT, "InitGui.py"))
     for path in files:
         tree = ast.parse(open(path, encoding="utf-8").read())
         short = {}       # Gruppennamen wie G = "1 Größe"
@@ -107,7 +107,7 @@ if __name__ == "__main__":
     texts = collect()
     try:
         ns = {}
-        exec(open(os.path.join(ROOT, "gfstudio", "translations.py"),
+        exec(open(os.path.join(PKG, "translations.py"),
                   encoding="utf-8").read(), ns)
         have = ns["EN"]
     except OSError:

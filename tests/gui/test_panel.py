@@ -16,7 +16,7 @@ try:
     app = QtWidgets.QApplication.instance()
     QtWidgets.QMessageBox.information = staticmethod(lambda *a, **k: log("DIALOG:", a[-1]))
     Gui.activateWorkbench("GridfinityStudioWorkbench")
-    from gfstudio import panel
+    from freecad.gridfinity_studio import panel
     doc = App.newDocument("PanelTest")
     Gui.runCommand("GFS_Bin")
     pn = panel.current

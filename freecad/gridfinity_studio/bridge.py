@@ -80,7 +80,7 @@ class Bridge(QtCore.QObject):
     def __init__(self):
         super().__init__()
         self.server = None
-        self.token = ""
+        self.token = ""  # nosec B105 - leert das Kennwort
         self.buffers = {}
         self.dialog = None          # offenes Foto-Fenster
         self.calls = 0
@@ -123,7 +123,7 @@ class Bridge(QtCore.QObject):
         if self.server is not None:
             self.server.close()
             self.server = None
-        self.token = ""
+        self.token = ""  # nosec B105 - leert das Kennwort
         for sock in list(self.buffers):
             sock.disconnectFromHost()
         self.buffers = {}
@@ -561,7 +561,7 @@ class Bridge(QtCore.QObject):
             raise
         try:
             Gui.SendMsgToActiveView("ViewFit")
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001  # nosec B110
             pass
         out = []
         for part in parts:

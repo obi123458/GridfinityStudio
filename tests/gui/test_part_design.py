@@ -18,7 +18,7 @@ try:
     log("vor dem Laden nichts angemeldet:", "GFS_PartDesign" not in Gui.listCommands())
     assert "GFS_PartDesign" not in Gui.listCommands() and "GFS_Back" not in Gui.listCommands()
     Gui.activateWorkbench("GridfinityStudioWorkbench")
-    from gfstudio import panel, tools, switch, features as f
+    from freecad.gridfinity_studio import panel, tools, switch, features as f
     log("Leiste Sonstiges:", Gui.activeWorkbench().getToolbarItems().get("Gridfinity Sonstiges"))
     doc = App.newDocument("PD")
     Gui.runCommand("GFS_Bin"); panel.current.accept(); b = doc.ActiveObject

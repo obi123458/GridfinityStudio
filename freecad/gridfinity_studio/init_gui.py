@@ -10,16 +10,14 @@ class GridfinityStudioWorkbench(Gui.Workbench):
 
     def __init__(self):
         import os
-        import gfstudio
-        from gfstudio.i18n import tr
+        from .i18n import tr
         self.__class__.ToolTip = tr(
             "Gridfinity-Bins, Baseplates und Deckel parametrisch erzeugen")
         self.__class__.Icon = os.path.join(
-            os.path.dirname(os.path.dirname(gfstudio.__file__)),
-            "Resources", "icons", "workbench.svg")
+            os.path.dirname(__file__), "resources", "icons", "workbench.svg")
 
     def Initialize(self):
-        from gfstudio import commands
+        from . import commands
         commands.register()
         for title, names in commands.GROUPS:
             title = commands.group_title(title)

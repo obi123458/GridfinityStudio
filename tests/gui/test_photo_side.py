@@ -16,7 +16,7 @@ try:
     import Part
     app = QtWidgets.QApplication.instance()
     Gui.activateWorkbench("GridfinityStudioWorkbench")
-    from gfstudio import photo, tools, features as f
+    from freecad.gridfinity_studio import photo, tools, features as f
     V = App.Vector
     top = photo.PhotoDialog(PHOTO, Gui.getMainWindow())
     top.show(); app.processEvents()

@@ -14,8 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 import FreeCAD as App  # noqa: E402
-from gfstudio import features as f  # noqa: E402
-from gfstudio import i18n  # noqa: E402
+from freecad.gridfinity_studio import features as f  # noqa: E402
+from freecad.gridfinity_studio import i18n  # noqa: E402
 
 SKIP = {"Label", "Label2", "Placement", "Shape", "Proxy", "ExpressionEngine",
         "ShapeMaterial", "Visibility", "GfsType", "_ElementMapVersion"}

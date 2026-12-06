@@ -201,7 +201,7 @@ class QuickPanel:
             # ein eben erzeugtes Teil verschwindet beim Abbrechen wieder
             try:
                 self.doc.removeObject(self.obj.Name)
-            except Exception:  # noqa: BLE001 - schon weg
+            except Exception:  # noqa: BLE001 - schon weg  # nosec B110
                 pass
         else:
             for name, value in self.backup.items():

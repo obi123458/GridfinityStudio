@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0 – 2026-12-06
+
+- New folder layout recommended by FreeCAD: the code now lives in
+  `freecad/gridfinity_studio/` instead of `gfstudio/` with `Init.py` and
+  `InitGui.py` at the top
+- Documents saved with earlier versions still open: the old module name
+  `gfstudio` is redirected to the new package
+- Icons moved to `freecad/gridfinity_studio/resources/icons`
+- Checked with Bandit: no findings; deliberate fallbacks are marked
+
 ## 0.15.4 – 2026-12-06
 
 - Follows the rules of the FreeCAD addon index: the addon no longer adds a

@@ -26,8 +26,8 @@ def log(*a):
 def main():
     import Part
     from PySide import QtCore, QtWidgets
-    from gfstudio import features as f, tools, photo, panel, switch, commands
-    from gfstudio import i18n
+    from freecad.gridfinity_studio import features as f, tools, photo, panel, switch, commands
+    from freecad.gridfinity_studio import i18n
     EN = i18n.language() == "en"
 
     app = QtWidgets.QApplication.instance()

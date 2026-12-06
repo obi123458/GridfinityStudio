@@ -41,7 +41,7 @@ def _select(obj):
     Gui.Selection.addSelection(obj)
     try:
         Gui.SendMsgToActiveView("ViewFit")
-    except Exception:  # noqa: BLE001 - keine 3D-Ansicht offen
+    except Exception:  # noqa: BLE001 - keine 3D-Ansicht offen  # nosec B110
         pass
 
 
@@ -429,8 +429,8 @@ class McpAccess(_Command):
 
     def Activated(self, checked=None):
         from . import bridge
-        server = os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                              "mcp", "server.py")
+        root = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+        server = os.path.join(root, "mcp", "server.py")
         b = bridge.instance()
         try:
             if b.running():

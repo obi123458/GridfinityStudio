@@ -15,8 +15,7 @@ import FreeCAD as App
 import FreeCADGui as Gui
 from .i18n import tr
 
-ICONS = os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                     "Resources", "icons")
+ICONS = os.path.join(os.path.dirname(__file__), "resources", "icons")
 STUDIO = "GridfinityStudioWorkbench"
 PART_DESIGN = "PartDesignWorkbench"
 
@@ -84,7 +83,7 @@ class ToPartDesign:
             try:
                 view = Gui.ActiveDocument.ActiveView
                 view.setActiveObject("pdbody", body)
-            except Exception:  # noqa: BLE001 - keine 3D-Ansicht
+            except Exception:  # noqa: BLE001 - keine 3D-Ansicht  # nosec B110
                 pass
             Gui.Selection.clearSelection()
             Gui.Selection.addSelection(body)

@@ -15,8 +15,7 @@ from . import geometry as g
 from . import pocket
 from .i18n import tr
 
-ICONS = os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                     "Resources", "icons")
+ICONS = os.path.join(os.path.dirname(__file__), "resources", "icons")
 
 # Auswahlwerte sind in jeder Sprache englisch (siehe i18n.py)
 LABELS = ["None", "Full width", "Left", "Center", "Right"]

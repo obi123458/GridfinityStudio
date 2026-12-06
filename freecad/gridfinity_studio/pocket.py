@@ -169,7 +169,7 @@ def prism_pocket(shape, z_top, clearance=0.0):
             if (not grown.isNull() and grown.isValid()
                     and grown.Area > face.Area and len(grown.Faces) == 1):
                 face = grown.Faces[0]
-        except Exception:  # noqa: BLE001 - dann ohne Zugabe
+        except Exception:  # noqa: BLE001 - dann ohne Zugabe  # nosec B110
             pass
     z0 = bb.ZMin - clearance
     if z_top - z0 < 1e-6:

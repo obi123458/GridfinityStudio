@@ -25,7 +25,7 @@ try:
             for sub in m.menu().actions():
                 log("menü:", sub.text().replace("&", ""), "->", [a.text().replace("&", "") for a in sub.menu().actions()] if sub.menu() else "-")
     known = set(Gui.listCommands())
-    from gfstudio import commands
+    from freecad.gridfinity_studio import commands
     allc = [c for _, names in commands.GROUPS for c in names]
     log("alle registriert:", all(c in known for c in allc), "Anzahl:", len(allc), "doppelt:", len(allc) - len(set(allc)), "nicht einsortiert:", sorted(c for c in known if c.startswith("GFS_") and c not in allc))
     log("FERTIG OHNE FEHLER")

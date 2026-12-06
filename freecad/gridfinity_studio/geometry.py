@@ -216,7 +216,7 @@ def grow(shape, amount):
         if (not off.isNull() and off.isValid() and len(off.Solids) >= 1
                 and off.Volume > shape.Volume):
             return off
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001  # nosec B110
         pass
     return shape
 
@@ -696,7 +696,7 @@ def text_solid(text, font, size, depth, flat_xy=False):
             continue
         try:
             faces += Part.makeFace(wires, "Part::FaceMakerBullseye").Faces
-        except Exception:  # noqa: BLE001 - dieses Zeichen auslassen
+        except Exception:  # noqa: BLE001 - dieses Zeichen auslassen  # nosec B112
             continue
     if not faces:
         return None

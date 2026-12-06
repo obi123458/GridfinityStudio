@@ -2,7 +2,7 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>GridfinityStudio</name>
   <description>Create Gridfinity parts parametrically: bins, hole bins, holders, lids and baseplates, plus bins with pockets traced from a photo. Interface in English and German. Programmed with Claude.</description>
-  <version>0.15.4</version>
+  <version>0.16.0</version>
   <date>2026-12-06</date>
   <author>obi123458</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>
@@ -10,7 +10,7 @@
   <url type="repository" branch="main">https://github.com/obi123458/GridfinityStudio</url>
   <url type="bugtracker">https://github.com/obi123458/GridfinityStudio/issues</url>
   <url type="readme">https://github.com/obi123458/GridfinityStudio/blob/main/README.md</url>
-  <icon>Resources/icons/workbench.svg</icon>
+  <icon>freecad/gridfinity_studio/resources/icons/workbench.svg</icon>
   <freecadmin>1.0.0</freecadmin>
   <depend type="python" optional="true">numpy</depend>
   <depend type="python" optional="true">scipy</depend>
@@ -22,7 +22,7 @@
     <workbench>
       <classname>GridfinityStudioWorkbench</classname>
       <subdirectory>./</subdirectory>
-      <icon>Resources/icons/workbench.svg</icon>
+      <icon>freecad/gridfinity_studio/resources/icons/workbench.svg</icon>
     </workbench>
   </content>
 </package>

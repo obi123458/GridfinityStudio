@@ -729,7 +729,7 @@ def _add_photo(doc, data, origin, z):
         if photo is not None:
             try:
                 doc.removeObject(photo.Name)
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001  # nosec B110
                 pass
         photo = None
     return photo
@@ -844,7 +844,7 @@ def _outline_points(points, smooth, clear):
             if (not grown.isNull() and grown.isValid()
                     and grown.Area > face.Area and len(grown.Faces) == 1):
                 face = grown.Faces[0]
-        except Exception:  # noqa: BLE001 - dann ohne Zugabe
+        except Exception:  # noqa: BLE001 - dann ohne Zugabe  # nosec B110
             pass
     return [(v.X, v.Y) for v in face.OuterWire.OrderedVertexes]
 

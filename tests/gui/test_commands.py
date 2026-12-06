@@ -21,7 +21,7 @@ try:
     Gui.activateWorkbench("GridfinityStudioWorkbench")
     wb = Gui.activeWorkbench()
     log("befehle:", sorted(c for c in Gui.listCommands() if c.startswith("GFS_")))
-    from gfstudio import panel, tools, features as f
+    from freecad.gridfinity_studio import panel, tools, features as f
     doc = App.newDocument("Cmd")
     Gui.runCommand("GFS_Baseplate"); panel.current.accept(); plate = doc.ActiveObject
     Gui.Selection.clearSelection()

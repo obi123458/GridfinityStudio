@@ -13,8 +13,8 @@ sys.path.insert(0, ROOT)
 
 import FreeCAD as App  # noqa: E402
 import Part  # noqa: E402
-from gfstudio import features as f, tools  # noqa: E402
-from gfstudio import i18n  # noqa: E402
+from freecad.gridfinity_studio import features as f, tools  # noqa: E402
+from freecad.gridfinity_studio import i18n  # noqa: E402
 
 i18n.set_language(os.environ.get("GFS_LANG", "de"))
 
@@ -312,8 +312,14 @@ ok(b2, "nach Neuladen geändert")
 assert abs(b2.Shape.BoundBox.XLength - 41.5) < 0.01
 # Datei aus Version 0.1 öffnen: fehlende Eigenschaften werden nachgerüstet
 old = os.path.join(ROOT, "tests", "v0_1_Beispiel.FCStd")
+import zipfile
+assert b'gfstudio.features' in zipfile.ZipFile(old).read("Document.xml"), "Testdatei nennt den alten Modulnamen nicht"
+assert b'gfstudio.' not in zipfile.ZipFile(path).read("Document.xml"), "neue Datei nennt noch den alten Modulnamen"
+assert b'freecad.gridfinity_studio.features' in zipfile.ZipFile(path).read("Document.xml")
 doc3 = App.openDocument(old)
 doc3.recompute()
+assert sys.modules["gfstudio.features"] is f, "alter Modulname wird nicht umgeleitet"
+print("ok  alter Modulname gfstudio wird umgeleitet")
 for o in tools.studio_objects(doc3):
     for name in ("LipStyle",) if hasattr(o, "StackingLip") else ():
         assert name in o.PropertiesList, (o.Label, name)

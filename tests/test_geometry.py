@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import FreeCAD  # noqa: E402,F401  (muss vor Part geladen sein)
 import Part  # noqa: E402
-from gfstudio import geometry as g  # noqa: E402
+from freecad.gridfinity_studio import geometry as g  # noqa: E402
 
 import time  # noqa: E402  (FreeCADs Start räumt __main__ auf, daher erst hier)
 
@@ -106,7 +106,7 @@ for k in range(4):
 for st in ("hex", "grid", "slots"):
     sh, dt = timed(g.make_bin, B(nx=2, ny=2, height_units=6, pattern=True, pattern_style=st))
     check("Bin Muster %s (%.1fs)" % (st, dt), sh, vol_max=g.make_bin(B(nx=2, ny=2, height_units=6)).Volume - 300)
-from gfstudio.features import DEFAULT_FONT as FONT  # noqa: E402  (Arial je nach System)
+from freecad.gridfinity_studio.features import DEFAULT_FONT as FONT  # noqa: E402  (Arial je nach System)
 plainb = g.make_bin(B(nx=2, ny=1, height_units=4))
 tb = g.make_bin(B(nx=2, ny=1, height_units=4, text="M3 x 10", text_font=FONT))
 check("Bin Textgravur", tb, vol_max=plainb.Volume - 3, vol_min=plainb.Volume - 80)

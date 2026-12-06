@@ -15,7 +15,7 @@ try:
     from PySide import QtWidgets, QtCore, QtGui
     from PySide6 import QtTest
     app = QtWidgets.QApplication.instance()
-    from gfstudio import photo
+    from freecad.gridfinity_studio import photo
     dlg = photo.PhotoDialog(PHOTO, Gui.getMainWindow())
     dlg.show(); app.processEvents()
     vp = dlg.view.viewport()

@@ -24,6 +24,13 @@ def _info(text):
     QtWidgets.QMessageBox.information(Gui.getMainWindow(), TITLE, text)
 
 
+def _confirm(text):
+    """Rückfrage mit Ja/Nein; ohne ausdrückliches Ja gilt Nein."""
+    box = QtWidgets.QMessageBox
+    return box.warning(Gui.getMainWindow(), TITLE, text, box.Yes | box.No,
+                       box.No) == box.Yes
+
+
 def _doc():
     return App.ActiveDocument or App.newDocument("Gridfinity")
 
@@ -428,6 +435,20 @@ class McpAccess(_Command):
             if b.running():
                 b.stop()
                 _info(tr("Der KI-Zugang ist jetzt aus."))
+                return
+            if not _confirm(tr(
+                    "KI-Zugang einschalten?\n\nEin verbundenes KI-Programm "
+                    "kann dann mit deinen Rechten Gridfinity-Teile im "
+                    "Dokument anlegen und ändern, Bilddateien öffnen, deren "
+                    "Pfad es selbst nennt, und Teile in einen Ordner "
+                    "exportieren, den es selbst nennt. Eigenen Code kann es "
+                    "nicht ausführen.\n\nAn das KI-Programm und damit an "
+                    "dessen KI-Dienst gehen dabei: Namen, Eigenschaften und "
+                    "Maße der Teile, Dateipfade, Bilder der 3D-Ansicht und "
+                    "des Foto-Fensters samt dem geöffneten Foto sowie "
+                    "Fehlermeldungen.\n\nDer Zugang gilt nur auf diesem "
+                    "Rechner und bleibt an, bis du ihn ausschaltest oder "
+                    "FreeCAD beendest.")):
                 return
             b.start()
         except Exception as err:  # noqa: BLE001

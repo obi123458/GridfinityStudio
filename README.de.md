@@ -9,11 +9,11 @@ Foto deiner Werkzeuge entstehen. Alle Teile bleiben einstellbar.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/dark/photo_result_iso.png"><img src="docs/images/de/light/photo_result_iso.png" alt="Bin mit vier Vertiefungen, aus einem Foto erzeugt" width="640"></picture>
 
-> **Von einer KI programmiert.** Dieses Addon wurde vollständig von Claude
-> geschrieben, einem KI-Modell von Anthropic (Claude Fable 5.2, über Claude
-> Code). Ein Mensch hat die Anforderungen gestellt und die Funktionen in
-> FreeCAD ausprobiert; den Code hat kein Mensch Zeile für Zeile geprüft.
-> Details stehen unter [Entstehung](#entstehung).
+> **Mit einer KI programmiert.** Dieses Addon wurde mit Claude programmiert
+> (Claude Fable 5.2, über Claude Code). Ein Mensch hat die Anforderungen
+> gestellt und die Funktionen in FreeCAD ausprobiert; den Code selbst hat die
+> KI erzeugt, und kein Mensch hat ihn Zeile für Zeile geprüft. Details stehen
+> unter [Entstehung](#entstehung).
 
 ## Was es kann
 
@@ -139,8 +139,8 @@ bash tests/run_gui_tests.sh
 ## Entstehung
 
 Der gesamte Code, die Tests, die Symbole und die Dokumentation in diesem
-Repository wurden von Claude erzeugt (Claude Fable 5.2, ein KI-Modell von
-Anthropic), in einer Sitzung mit Claude Code im Dezember 2026. Der Betreiber
+Repository wurden mit Claude erzeugt (Claude Fable 5.2), in einer Sitzung
+mit Claude Code im Dezember 2026. Der Betreiber
 dieses Repositorys hat beschrieben, was das Addon können soll, Fotos zum
 Ausprobieren geliefert und die Funktionen in FreeCAD benutzt. Geprüft wurde
 über automatische Tests und über das Ausprobieren in FreeCAD, nicht durch

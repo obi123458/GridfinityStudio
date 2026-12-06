@@ -851,7 +851,9 @@ at the result and correct it.
 ### Setup
 
 1. In FreeCAD click **AI access (MCP)** in the toolbar “Gridfinity Other”.
-   The access is then on until you switch it off or quit FreeCAD.
+   FreeCAD asks first and lists what a connected AI program can do and which
+   data goes to it. After your yes the access is on until you switch it off
+   or quit FreeCAD.
 2. Register the server once in the AI program. For Claude Code:
 
 ```bash
@@ -877,6 +879,13 @@ The server needs only the Python standard library.
   and stored in a file only you can read.
 - It runs no foreign code. Only the commands in the table below are
   possible.
+- Two of these commands use a path the AI names: opening a photo and
+  exporting parts into a folder. Your AI program asks you before it calls a
+  tool; do not set it to approve these tools automatically.
+- Anything outside the protocol (no valid request, wrong password, unknown
+  command) gets an error and the connection is closed.
+- Pictures of the 3D view are written to a private folder in FreeCAD's user
+  data and deleted right away, never to the shared temporary folder.
 - The addon itself sends nothing to the internet. Whether the AI program
   transmits pictures to a service depends on that program.
 
@@ -941,5 +950,5 @@ to ask, or you state it.
 
 ---
 
-*This addon was programmed by Claude, an AI model by Anthropic. See the
+*This addon was programmed with Claude. See the
 [README](../README.md) for details.*

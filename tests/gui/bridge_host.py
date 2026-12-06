@@ -17,6 +17,13 @@ try:
     Gui.activateWorkbench("GridfinityStudioWorkbench")
     from gfstudio import bridge
     log("Zugang beim Start aus:", not bridge.instance().running(), "| Datei fehlt:", not os.path.exists(bridge.connection_file()))
+    asked = []
+    box = QtWidgets.QMessageBox
+    box.warning = staticmethod(lambda *a, **k: (asked.append(a[2]), box.No)[1])
+    Gui.runCommand("GFS_MCP")
+    assert asked and not bridge.instance().running(), "Zugang trotz Nein an"
+    log("Rückfrage:", asked[0].split("\n")[0], "| nach Nein aus:", not bridge.instance().running())
+    box.warning = staticmethod(lambda *a, **k: box.Yes)
     Gui.runCommand("GFS_MCP")
     b = bridge.instance()
     mode = oct(os.stat(bridge.connection_file()).st_mode & 0o777)

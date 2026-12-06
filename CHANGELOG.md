@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.3 – 2026-12-06
+
+- AI access: FreeCAD asks before it is switched on and lists what a
+  connected AI program can do and which data goes to it
+- AI access: the connection is closed after anything outside the protocol
+  (invalid request, wrong password, unknown command)
+- AI access: pictures of the 3D view go through a private folder instead of
+  the shared temporary folder
+- AI access: filling a plate and arranging bins are one undo step each
+
 ## 0.15.2 – 2026-12-06
 
 - `package.xml` lists numpy, scipy and matplotlib as optional Python

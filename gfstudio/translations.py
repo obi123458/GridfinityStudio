@@ -161,6 +161,12 @@ EN = {
         '%d pieces created, named from A1 on.',
     '%d Bins hatten keinen Platz mehr auf der Baseplate: %s':
         '%d bins found no room on the baseplate: %s',
+    'KI-Zugang einschalten?\n\nEin verbundenes KI-Programm kann dann mit deinen Rechten Gridfinity-Teile im Dokument anlegen und ändern, Bilddateien öffnen, deren Pfad es selbst nennt, und Teile in einen Ordner exportieren, den es selbst nennt. Eigenen Code kann es nicht ausführen.\n\nAn das KI-Programm und damit an dessen KI-Dienst gehen dabei: Namen, Eigenschaften und Maße der Teile, Dateipfade, Bilder der 3D-Ansicht und des Foto-Fensters samt dem geöffneten Foto sowie Fehlermeldungen.\n\nDer Zugang gilt nur auf diesem Rechner und bleibt an, bis du ihn ausschaltest oder FreeCAD beendest.':
+        'Switch on the AI access?\n\nA connected AI program can then, with your permissions, create and change Gridfinity parts in the document, open image files whose path it names itself, and export parts to a folder it names itself. It cannot run code of its own.\n\nThe following goes to the AI program and thus to its AI service: names, properties and dimensions of the parts, file paths, pictures of the 3D view and of the photo window including the opened photo, and error messages.\n\nThe access works on this computer only and stays on until you switch it off or quit FreeCAD.',
+    'KI: Platte füllen':
+        'AI: fill plate',
+    'KI: Bins anordnen':
+        'AI: arrange bins',
     'Der KI-Zugang ist jetzt aus.':
         'The AI access is now off.',
     'Sonstiges':

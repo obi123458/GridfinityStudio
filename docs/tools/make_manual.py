@@ -670,7 +670,9 @@ at the result and correct it.
 ### Setup
 
 1. In FreeCAD click **AI access (MCP)** in the toolbar “Gridfinity Other”.
-   The access is then on until you switch it off or quit FreeCAD.
+   FreeCAD asks first and lists what a connected AI program can do and which
+   data goes to it. After your yes the access is on until you switch it off
+   or quit FreeCAD.
 2. Register the server once in the AI program. For Claude Code:
 
 ```bash
@@ -692,6 +694,13 @@ The server needs only the Python standard library.
   and stored in a file only you can read.
 - It runs no foreign code. Only the commands in the table below are
   possible.
+- Two of these commands use a path the AI names: opening a photo and
+  exporting parts into a folder. Your AI program asks you before it calls a
+  tool; do not set it to approve these tools automatically.
+- Anything outside the protocol (no valid request, wrong password, unknown
+  command) gets an error and the connection is closed.
+- Pictures of the 3D view are written to a private folder in FreeCAD's user
+  data and deleted right away, never to the shared temporary folder.
 - The addon itself sends nothing to the internet. Whether the AI program
   transmits pictures to a service depends on that program.
 
@@ -737,7 +746,7 @@ to ask, or you state it.
 
 ---
 
-*This addon was programmed by Claude, an AI model by Anthropic. See the
+*This addon was programmed with Claude. See the
 [README](../README.md) for details.*
 """
 
@@ -1292,8 +1301,9 @@ Ergebnis ansehen und korrigieren.
 ### Einrichten
 
 1. In FreeCAD in der Leiste „Gridfinity Sonstiges“ auf **KI-Zugang (MCP)**
-   klicken. Der Zugang ist dann an, bis du ihn ausschaltest oder FreeCAD
-   beendest.
+   klicken. FreeCAD fragt erst nach und nennt, was ein verbundenes
+   KI-Programm tun kann und welche Daten an es gehen. Nach deinem Ja ist der
+   Zugang an, bis du ihn ausschaltest oder FreeCAD beendest.
 2. Den Server einmalig im KI-Programm eintragen. Für Claude Code:
 
 ```bash
@@ -1315,6 +1325,15 @@ Der Server braucht nur die Python-Standardbibliothek.
   einer nur für dich lesbaren Datei abgelegt wird.
 - Er führt keinen fremden Code aus. Möglich sind nur die Befehle der Tabelle
   unten.
+- Zwei dieser Befehle arbeiten mit einem Pfad, den die KI nennt: ein Foto
+  öffnen und Teile in einen Ordner exportieren. Dein KI-Programm fragt dich,
+  bevor es ein Werkzeug aufruft; stelle es nicht so ein, dass es diese
+  Werkzeuge von selbst erlaubt.
+- Auf alles außerhalb des Protokolls (keine gültige Anfrage, falsches
+  Kennwort, unbekannter Befehl) folgt eine Fehlermeldung, dann wird die
+  Verbindung geschlossen.
+- Bilder der 3D-Ansicht landen in einem privaten Ordner in den Benutzerdaten
+  von FreeCAD und werden sofort gelöscht, nie im gemeinsamen Temp-Ordner.
 - Das Addon selbst schickt nichts ins Internet. Ob das KI-Programm Bilder an
   einen Dienst überträgt, hängt von diesem Programm ab.
 
@@ -1363,7 +1382,7 @@ danach fragen oder du gibst sie vor.
 
 ---
 
-*Dieses Addon wurde von Claude programmiert, einem KI-Modell von Anthropic.
+*Dieses Addon wurde mit Claude programmiert.
 Näheres steht in der [README](../README.de.md).*
 """
 

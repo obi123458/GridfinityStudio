@@ -859,8 +859,9 @@ Ergebnis ansehen und korrigieren.
 ### Einrichten
 
 1. In FreeCAD in der Leiste „Gridfinity Sonstiges“ auf **KI-Zugang (MCP)**
-   klicken. Der Zugang ist dann an, bis du ihn ausschaltest oder FreeCAD
-   beendest.
+   klicken. FreeCAD fragt erst nach und nennt, was ein verbundenes
+   KI-Programm tun kann und welche Daten an es gehen. Nach deinem Ja ist der
+   Zugang an, bis du ihn ausschaltest oder FreeCAD beendest.
 2. Den Server einmalig im KI-Programm eintragen. Für Claude Code:
 
 ```bash
@@ -886,6 +887,15 @@ Der Server braucht nur die Python-Standardbibliothek.
   einer nur für dich lesbaren Datei abgelegt wird.
 - Er führt keinen fremden Code aus. Möglich sind nur die Befehle der Tabelle
   unten.
+- Zwei dieser Befehle arbeiten mit einem Pfad, den die KI nennt: ein Foto
+  öffnen und Teile in einen Ordner exportieren. Dein KI-Programm fragt dich,
+  bevor es ein Werkzeug aufruft; stelle es nicht so ein, dass es diese
+  Werkzeuge von selbst erlaubt.
+- Auf alles außerhalb des Protokolls (keine gültige Anfrage, falsches
+  Kennwort, unbekannter Befehl) folgt eine Fehlermeldung, dann wird die
+  Verbindung geschlossen.
+- Bilder der 3D-Ansicht landen in einem privaten Ordner in den Benutzerdaten
+  von FreeCAD und werden sofort gelöscht, nie im gemeinsamen Temp-Ordner.
 - Das Addon selbst schickt nichts ins Internet. Ob das KI-Programm Bilder an
   einen Dienst überträgt, hängt von diesem Programm ab.
 
@@ -953,5 +963,5 @@ danach fragen oder du gibst sie vor.
 
 ---
 
-*Dieses Addon wurde von Claude programmiert, einem KI-Modell von Anthropic.
+*Dieses Addon wurde mit Claude programmiert.
 Näheres steht in der [README](../README.de.md).*

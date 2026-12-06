@@ -12,6 +12,11 @@ Sicherheit:
   Benutzer lesbaren Datei abgelegt wird.
 - Er führt keinen fremden Code aus. Erlaubt ist nur die feste Liste von
   Befehlen in ``OPS`` unten.
+- Vor dem Einschalten fragt FreeCAD nach und nennt, was eine verbundene KI
+  tun kann und welche Daten an sie gehen.
+- Auf alles außerhalb des Protokolls (keine gültige Anfrage, falsches
+  Kennwort, unbekannter Befehl) folgt eine Fehlermeldung, dann wird die
+  Verbindung geschlossen.
 """
 
 from __future__ import annotations
@@ -146,29 +151,43 @@ class Bridge(QtCore.QObject):
         while b"\n" in self.buffers.get(sock, b""):
             line, rest = self.buffers[sock].split(b"\n", 1)
             self.buffers[sock] = rest
-            reply = self._handle(line)
+            reply, close = self._handle(line)
             sock.write(json.dumps(reply).encode("utf-8") + b"\n")
             sock.flush()
+            if close:       # außerhalb des Protokolls: Verbindung beenden
+                self.buffers.pop(sock, None)
+                sock.disconnectFromHost()
+                return
 
     def _handle(self, line):
+        """Antwort und ob die Verbindung danach geschlossen wird.
+
+        Geschlossen wird bei allem, was nicht zum Protokoll gehört: keine
+        gültige Anfrage oder kein gültiges Kennwort.
+        """
         try:
             msg = json.loads(line.decode("utf-8"))
+            if not isinstance(msg, dict):
+                raise ValueError
         except Exception:  # noqa: BLE001
-            return {"ok": False, "error": tr("Ungültige Anfrage")}
+            return {"ok": False, "error": tr("Ungültige Anfrage")}, True
         given = str(msg.get("token", ""))
         if not self.token or not secrets.compare_digest(given, self.token):
-            return {"ok": False, "error": tr("Kennwort fehlt oder ist falsch")}
+            return {"ok": False,
+                    "error": tr("Kennwort fehlt oder ist falsch")}, True
         op = OPS.get(msg.get("op"))
         if op is None:
             return {"ok": False,
-                    "error": tr("Unbekannter Befehl: %s") % msg.get("op")}
+                    "error": tr("Unbekannter Befehl: %s") % msg.get("op")}, True
         self.calls += 1
         try:
-            return {"ok": True, "result": op(self, **(msg.get("args") or {}))}
+            return {"ok": True,
+                    "result": op(self, **(msg.get("args") or {}))}, False
         except TypeError as err:
-            return {"ok": False, "error": tr("Falsche Angaben: %s") % err}
+            return {"ok": False,
+                    "error": tr("Falsche Angaben: %s") % err}, False
         except Exception as err:  # noqa: BLE001 - Meldung an die KI
-            return {"ok": False, "error": str(err)}
+            return {"ok": False, "error": str(err)}, False
 
     # --- Hilfen -------------------------------------------------------------
     def _doc(self):
@@ -270,8 +289,15 @@ class Bridge(QtCore.QObject):
 
     def op_fill(self, baseplate, max_size=2, height_units=3.0):
         plate = self._object(baseplate)
-        made = tools.fill_plate(plate, int(max_size),
-                                HeightUnits=float(height_units))
+        doc = plate.Document
+        doc.openTransaction(tr("KI: Platte füllen"))
+        try:
+            made = tools.fill_plate(plate, int(max_size),
+                                    HeightUnits=float(height_units))
+            doc.commitTransaction()
+        except Exception:
+            doc.abortTransaction()
+            raise
         return [self._describe(o) for o in made]
 
     def op_arrange(self, baseplate=None):
@@ -279,7 +305,13 @@ class Bridge(QtCore.QObject):
         bins = [o for o in tools.studio_objects(doc, tools.BIN_KINDS)
                 if not getattr(o, "Tools", None)]
         plate = self._object(baseplate) if baseplate else None
-        left = tools.arrange(bins, plate)
+        doc.openTransaction(tr("KI: Bins anordnen"))
+        try:
+            left = tools.arrange(bins, plate)
+            doc.commitTransaction()
+        except Exception:
+            doc.abortTransaction()
+            raise
         return {"arranged": len(bins) - len(left),
                 "no_room": [o.Label for o in left]}
 
@@ -305,14 +337,20 @@ class Bridge(QtCore.QObject):
         view = Gui.ActiveDocument.ActiveView if Gui.ActiveDocument else None
         if view is None or not hasattr(view, "saveImage"):
             raise ValueError(tr("Es ist keine 3D-Ansicht offen"))
+        import shutil
         import tempfile
-        path = os.path.join(tempfile.gettempdir(),
-                            "gfs_view_%d.png" % os.getpid())
-        Gui.SendMsgToActiveView("ViewFit")
-        view.saveImage(path, int(width), int(height), "Current")
-        with open(path, "rb") as fh:
-            data = base64.b64encode(fh.read()).decode("ascii")
-        os.remove(path)
+        # eigener, nur für den Benutzer lesbarer Ordner, nie der gemeinsame
+        # Temp-Ordner des Systems
+        folder = tempfile.mkdtemp(prefix="gfs_view_",
+                                  dir=App.getUserAppDataDir())
+        try:
+            path = os.path.join(folder, "view.png")
+            Gui.SendMsgToActiveView("ViewFit")
+            view.saveImage(path, int(width), int(height), "Current")
+            with open(path, "rb") as fh:
+                data = base64.b64encode(fh.read()).decode("ascii")
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)
         return {"png_base64": data}
 
     # --- Befehle: Foto-Fenster ---------------------------------------------

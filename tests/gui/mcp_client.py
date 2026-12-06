@@ -26,7 +26,15 @@ print("Server:", rpc("initialize", {"protocolVersion": "2025-06-18"})["serverInf
 info = tool("gridfinity_info"); print("info:", info["freecad"], info["kinds"], "Halter:", len(info["holders"]))
 # falsches Kennwort wird abgewiesen
 bad = dict(json.load(open(conn))); import socket
-s = socket.create_connection(("127.0.0.1", bad["port"])); s.sendall(json.dumps({"token": "falsch", "op": "info"}).encode() + b"\n"); print("falsches Kennwort ->", json.loads(s.recv(4096))); s.close()
+s = socket.create_connection(("127.0.0.1", bad["port"])); s.sendall(json.dumps({"token": "falsch", "op": "info"}).encode() + b"\n"); print("falsches Kennwort ->", json.loads(s.recv(4096)))
+s.settimeout(5)
+try:
+    s.sendall(json.dumps({"token": bad["token"], "op": "info"}).encode() + b"\n")
+    rest = s.recv(4096)
+except OSError:
+    rest = b""
+assert rest == b"", "Verbindung nach falschem Kennwort nicht geschlossen"
+print("Verbindung danach geschlossen: True"); s.close()
 s = socket.create_connection(("127.0.0.1", bad["port"])); s.sendall(json.dumps({"token": bad["token"], "op": "os_system", "args": {"cmd": "id"}}).encode() + b"\n"); print("fremder Befehl ->", json.loads(s.recv(4096))); s.close()
 # Teile anlegen
 p = tool("gridfinity_create", kind="Baseplate", properties={"UnitsX": 4, "UnitsY": 3, "Style": "Magnets"}); print("Baseplate:", p["name"], p["size_mm"], p["valid"])

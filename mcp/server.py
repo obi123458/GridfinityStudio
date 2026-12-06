@@ -22,7 +22,7 @@ import socket
 import sys
 
 NAME = "gridfinity-studio"
-VERSION = "0.15.1"
+VERSION = "0.15.2"
 FILE_NAME = "GridfinityStudio_mcp.json"
 
 

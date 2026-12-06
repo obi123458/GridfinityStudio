@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.2 – 2026-12-06
+
+- `package.xml` lists numpy, scipy, matplotlib and contourpy as optional
+  Python packages, so the Addon Manager can check them (needed only for the
+  photo functions)
+
 ## 0.15.1 – 2026-12-06
 
 - Tested on Windows 10 with FreeCAD 26.3: all headless, GUI and MCP tests

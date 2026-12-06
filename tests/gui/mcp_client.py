@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Spielt ein KI-Programm: startet den MCP-Server und ruft seine Werkzeuge auf."""
 import base64, json, os, subprocess, sys
 S = os.environ["GFS_TEST_OUT"].rstrip("/") + "/"

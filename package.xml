@@ -2,7 +2,7 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>GridfinityStudio</name>
   <description>Create Gridfinity parts parametrically: bins, hole bins, holders, lids and baseplates, plus bins with pockets traced from a photo. Interface in English and German. Programmed with Claude.</description>
-  <version>0.15.3</version>
+  <version>0.15.4</version>
   <date>2026-12-06</date>
   <author>obi123458</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>

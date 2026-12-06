@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Vertiefung nach Foto.
 
 Ein Foto des Teils neben einem Lineal wird geladen. Das eingeblendete Lineal

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Englische Fassung der Oberflächentexte.
 
 Schlüssel ist der deutsche Text aus dem Code. Prüfen, ob etwas fehlt:
@@ -525,14 +526,8 @@ EN = {
         'Height to length: 1 : %.1f\n%d points',
     'In Part Design bearbeiten':
         'Edit in Part Design',
-    'Wechselt zu Part Design. Ist ein Gridfinity-Teil ausgewählt, wird es als Body bereitgestellt, an dem du eigene Skizzen, Taschen und Aufsätze anbringen kannst. Der Body folgt dem Teil weiter.':
-        'Switches to Part Design. If a Gridfinity part is selected, it is provided as a body to which you can add your own sketches, pockets and pads. The body keeps following the part.',
-    'Zurück zu Gridfinity Studio':
-        'Back to Gridfinity Studio',
-    'Wechselt zurück in den Arbeitsbereich Gridfinity Studio':
-        'Switches back to the Gridfinity Studio workbench',
-    'Gridfinity Studio: Sicherung der Einstellungen beim Beenden nicht eingerichtet: %s\n':
-        'Gridfinity Studio: saving the settings on exit could not be set up: %s\n',
+    'Wechselt zu Part Design. Ist ein Gridfinity-Teil ausgewählt, wird es als Body bereitgestellt, an dem du eigene Skizzen, Taschen und Aufsätze anbringen kannst. Der Body folgt dem Teil weiter. Zurück kommst du über die Auswahl des Arbeitsbereichs.':
+        'Switches to Part Design. If a Gridfinity part is selected, it is provided as a body to which you can add your own sketches, pockets and pads. The body keeps following the part. To get back, use the workbench selector.',
     'Typ':
         'Type',
     'Raster':

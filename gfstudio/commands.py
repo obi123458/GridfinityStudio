@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Befehle für Menü und Werkzeugleiste."""
 
 from __future__ import annotations
@@ -480,5 +481,7 @@ def group_title(title):
 
 
 def register():
+    from . import switch
+    switch.register()
     for cls in COMMANDS:
         Gui.addCommand(cls.name, cls())

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Körper aus nachgezeichneten Konturen (ohne Oberfläche nutzbar).
 
 Aus dem Umriss von oben entsteht ein Prisma. Kommt ein Seitenprofil dazu,

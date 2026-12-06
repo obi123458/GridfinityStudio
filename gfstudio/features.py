@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Parametrische Dokumentobjekte von Gridfinity Studio.
 
 Jedes Objekt ist ein Part::FeaturePython. Die Eigenschaften stehen im

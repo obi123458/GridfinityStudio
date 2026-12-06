@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.4 – 2026-12-06
+
+- Follows the rules of the FreeCAD addon index: the addon no longer adds a
+  button to the Part Design toolbar and no longer saves the FreeCAD settings
+  on exit itself; nothing is registered before the workbench is loaded
+- Get back from Part Design through the workbench selector
+- Only FreeCAD's own Qt wrapper is used
+- SPDX license header in every Python file
+- README shows correctly in the Addon Manager and describes installing
+  through it
+- AI access: the access file is removed when FreeCAD quits
+
 ## 0.15.3 – 2026-12-06
 
 - AI access: FreeCAD asks before it is switched on and lists what a

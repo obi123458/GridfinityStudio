@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Einlegetasche für beliebige Körper.
 
 Aus einem Körper wird die Tasche berechnet, in die er sich von oben einlegen

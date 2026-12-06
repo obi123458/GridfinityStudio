@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Wechsel zwischen Gridfinity Studio und Part Design.
 
 Part Design arbeitet nur an Bodys. „In Part Design bearbeiten" legt deshalb
@@ -57,7 +58,9 @@ class ToPartDesign:
                     "Wechselt zu Part Design. Ist ein Gridfinity-Teil "
                     "ausgewählt, wird es als Body bereitgestellt, an "
                     "dem du eigene Skizzen, Taschen und Aufsätze "
-                    "anbringen kannst. Der Body folgt dem Teil weiter.")}
+                    "anbringen kannst. Der Body folgt dem Teil weiter. "
+                    "Zurück kommst du über die Auswahl des "
+                    "Arbeitsbereichs.")}
 
     def IsActive(self):
         return True
@@ -87,83 +90,6 @@ class ToPartDesign:
             Gui.Selection.addSelection(body)
 
 
-class BackToStudio:
-    def GetResources(self):
-        return {"Pixmap": os.path.join(ICONS, "workbench.svg"),
-                "MenuText": tr("Zurück zu Gridfinity Studio"),
-                "ToolTip": tr("Wechselt zurück in den Arbeitsbereich "
-                              "Gridfinity Studio")}
-
-    def IsActive(self):
-        return True
-
-    def Activated(self):
-        Gui.activateWorkbench(STUDIO)
-
-
-class Manipulator:
-    """Setzt den Rückweg in die Leisten von Part Design."""
-
-    def modifyToolBars(self):
-        return [{"append": "GFS_Back",
-                 "toolBar": "Part Design Helper Features"}]
-
-    def modifyMenuBar(self):
-        return [{"append": "GFS_Back", "menuItem": "PartDesign_Body"}]
-
-
-_EXIT_HOOK = None        # muss am Leben bleiben, solange FreeCAD läuft
-
-
-def _save_settings_at_exit():
-    """Einstellungen sichern, wenn FreeCAD sich beendet.
-
-    Diese FreeCAD-Version verlässt unter macOS beim Beenden nicht ihre
-    Hauptschleife, sondern wird vom System direkt beendet. Dadurch schreibt
-    sie ihre Einstellungen nie auf die Platte (Fenster- und Leistenanordnung
-    gingen bei jedem Beenden verloren) und stürzt zuletzt beim Aufräumen ab.
-    Das Hauptfenster hat seine Anordnung zu diesem Zeitpunkt schon in die
-    Einstellungen eingetragen; hier werden sie geschrieben. Danach endet der
-    Prozess sofort, was den Absturz beim Aufräumen erspart.
-    """
-    import os
-    try:
-        App.saveParameter()
-    except Exception:  # noqa: BLE001 - beim Beenden nichts aufhalten
-        pass
-    try:        # Zugangsdatei des KI-Zugangs nicht liegen lassen
-        os.remove(os.path.join(App.getUserAppDataDir(),
-                               "GridfinityStudio_mcp.json"))
-    except OSError:
-        pass
-    os._exit(0)
-
-
-def _install_exit_hook():
-    """Sicherung als Beenden-Routine des Prozesses anmelden (nur macOS)."""
-    global _EXIT_HOOK
-    import sys
-    if sys.platform != "darwin" or _EXIT_HOOK is not None:
-        return
-    # abschaltbar: Parameter SaveSettingsOnExit im Zweig
-    # BaseApp/Preferences/Mod/GridfinityStudio auf false setzen
-    prefs = App.ParamGet(
-        "User parameter:BaseApp/Preferences/Mod/GridfinityStudio")
-    if not prefs.GetBool("SaveSettingsOnExit", True):
-        return
-    import ctypes
-    _EXIT_HOOK = ctypes.CFUNCTYPE(None)(_save_settings_at_exit)
-    ctypes.CDLL(None).atexit(_EXIT_HOOK)
-
-
 def register():
-    """Schon beim Start nötig, damit Part Design den Rückweg kennt."""
+    """Befehl anmelden; geschieht erst, wenn der Arbeitsbereich geladen wird."""
     Gui.addCommand("GFS_PartDesign", ToPartDesign())
-    Gui.addCommand("GFS_Back", BackToStudio())
-    Gui.addWorkbenchManipulator(Manipulator())
-    try:
-        _install_exit_hook()
-    except Exception as err:  # noqa: BLE001 - ohne Sicherung weiterlaufen
-        App.Console.PrintWarning(
-            tr("Gridfinity Studio: Sicherung der Einstellungen beim Beenden "
-            "nicht eingerichtet: %s\n") % err)

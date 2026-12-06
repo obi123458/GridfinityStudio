@@ -111,11 +111,6 @@ einem Kennwort gesichert und führt keinen fremden Code aus. Näheres im
   Wandmuster sowie die Baseplate für Gewichte und die verschraubbare
   Baseplate sind nicht gedruckt. Andere Drucker und Materialien können
   andere Spiele brauchen.
-- **Eingriffe außerhalb des eigenen Arbeitsbereichs:** Das Addon fügt der
-  Part-Design-Leiste einen Zurück-Knopf hinzu und sichert unter macOS beim
-  Beenden die FreeCAD-Einstellungen selbst (abschaltbar, siehe Handbuch).
-  Wegen dieser beiden Punkte erfüllt es die Regeln des offiziellen
-  Addon-Verzeichnisses derzeit nicht.
 
 Weitere Eigenheiten stehen im
 [Handbuch](docs/Handbuch.md#7-grenzen-und-bekannte-eigenheiten).

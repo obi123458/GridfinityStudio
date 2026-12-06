@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Werkzeuge, die auf fertigen Objekten arbeiten.
 
 Alles hier kommt ohne Oberfläche aus und lässt sich headless testen.

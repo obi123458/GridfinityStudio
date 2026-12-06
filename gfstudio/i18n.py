@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Sprache der Oberfläche: Deutsch oder Englisch.
 
 Die Texte stehen im Code auf Deutsch. ``tr`` gibt sie unverändert zurück,

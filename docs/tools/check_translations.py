@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Listet alle Texte der Oberfläche auf, die eine Übersetzung brauchen.
 
 Aufruf:  python3 docs/werkzeuge/texte_sammeln.py

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 # GUI-Test für Gridfinity Studio; gestartet von tests/run_gui_tests.sh.
 # Schreibt sein Protokoll nach $GFS_TEST_OUT; die letzte Zeile sagt, ob
 # alles gelaufen ist.

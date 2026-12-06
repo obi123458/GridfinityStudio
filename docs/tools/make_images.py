@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Erzeugt die Bilder des Handbuchs.
 
 Läuft in einer sichtbaren FreeCAD-Instanz mit frischem Profil, also im

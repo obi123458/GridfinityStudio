@@ -816,8 +816,7 @@ you add your own sketches, pockets and pads.
 - The body is linked to the part: if you later change cells or height, your
   own shapes are rebuilt.
 - The original part is hidden but stays adjustable.
-- **Back to Gridfinity Studio** in the Part Design toolbar “Helper Features”
-  takes you back.
+- To get back, choose **Gridfinity Studio** in the workbench selector.
 - Place first, then edit: if the part is moved afterwards, your sketches do
   not follow.
 
@@ -937,14 +936,6 @@ to ask, or you state it.
 - **Photos:** Accuracy depends on how straight the photo was taken from
   above and how carefully the points were clicked. In a test picture the
   scale differed by just under 1 % between two rulers.
-- **macOS, settings on exit:** Some FreeCAD versions do not write their
-  settings when quitting on macOS and crash at the very end; window and
-  toolbar layout are then lost. The addon therefore saves the settings on
-  exit itself and ends the process immediately afterwards. To switch this
-  off, set `SaveSettingsOnExit` to `false` in the FreeCAD parameters under
-  `BaseApp/Preferences/Mod/GridfinityStudio`.
-- **Back button in Part Design:** The addon adds a button to the Part Design
-  toolbar “Helper Features”.
 - **Older files:** Files from versions up to 0.11 have German selection
   values. They are converted to the English ones when opened.
 

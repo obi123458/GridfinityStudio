@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Einstellfeld für die wichtigsten Maße eines Teils.
 
 Es öffnet sich direkt nach dem Erzeugen und per Doppelklick auf das Teil.

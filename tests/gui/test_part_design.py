@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 # GUI-Test für Gridfinity Studio; gestartet von tests/run_gui_tests.sh.
 # Schreibt sein Protokoll nach $GFS_TEST_OUT; die letzte Zeile sagt, ob
 # alles gelaufen ist.
@@ -14,7 +15,8 @@ try:
     from PySide import QtWidgets
     import Part, Sketcher
     QtWidgets.QMessageBox.information = staticmethod(lambda *a, **k: log("DIALOG:", a[-1]))
-    log("Befehle beim Start vorhanden:", "GFS_Back" in Gui.listCommands(), "GFS_PartDesign" in Gui.listCommands())
+    log("vor dem Laden nichts angemeldet:", "GFS_PartDesign" not in Gui.listCommands())
+    assert "GFS_PartDesign" not in Gui.listCommands() and "GFS_Back" not in Gui.listCommands()
     Gui.activateWorkbench("GridfinityStudioWorkbench")
     from gfstudio import panel, tools, switch, features as f
     log("Leiste Sonstiges:", Gui.activeWorkbench().getToolbarItems().get("Gridfinity Sonstiges"))
@@ -28,7 +30,8 @@ try:
     log("aktiver Body:", getattr(Gui.ActiveDocument.ActiveView.getActiveObject("pdbody"), "Name", None), "gleiches Volumen:", abs(body.Shape.Volume - b.Shape.Volume) < 0.01)
     mw = Gui.getMainWindow()
     bars = [tb.windowTitle() for tb in mw.findChildren(QtWidgets.QToolBar) for a in tb.actions() if a.objectName() == "GFS_Back" or "Zurück zu Gridfinity" in a.text()]
-    log("Rückweg in Leisten:", bars)
+    log("Part Design unverändert:", bars == [])
+    assert bars == [], bars
     # eigener Ausschnitt: Skizze oben auf die Vorderwand-Ebene, Tasche durch
     sk = body.newObject("Sketcher::SketchObject", "Skizze")
     sk.AttachmentSupport = [(doc.getObject("XY_Plane") or body.Origin.OriginFeatures[3], "")]
@@ -50,7 +53,7 @@ try:
     Gui.Selection.clearSelection(); Gui.Selection.addSelection(b); n = len(doc.Objects)
     Gui.runCommand("GFS_PartDesign")
     log("zweiter Aufruf legt keinen neuen Body an:", len(doc.Objects) == n)
-    Gui.runCommand("GFS_Back")
+    Gui.activateWorkbench("GridfinityStudioWorkbench")
     log("zurück:", Gui.activeWorkbench().name())
     Gui.Selection.clearSelection(); Gui.runCommand("GFS_PartDesign")
     log("ohne Auswahl nur Wechsel:", Gui.activeWorkbench().name(), len(doc.Objects) == n)

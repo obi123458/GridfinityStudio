@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Reine Geometrie für Gridfinity Studio.
 
 Alle Funktionen nehmen einfache Zahlen und geben Part-Shapes zurück. Hier

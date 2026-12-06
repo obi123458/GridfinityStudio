@@ -824,8 +824,8 @@ bringst du eigene Skizzen, Taschen und Aufsätze an.
 - Der Body hängt am Teil: Änderst du später Felder oder Höhe, rechnen deine
   eigenen Formen neu.
 - Das ursprüngliche Teil wird ausgeblendet, bleibt aber einstellbar.
-- Über **Zurück zu Gridfinity Studio** in der Part-Design-Leiste „Helper
-  Features“ kommst du zurück.
+- Zurück kommst du über die Auswahl des Arbeitsbereichs: dort **Gridfinity
+  Studio** wählen.
 - Erst platzieren, dann bearbeiten: Wird das Teil nachträglich verschoben,
   wandern deine Skizzen nicht mit.
 
@@ -949,15 +949,6 @@ danach fragen oder du gibst sie vor.
 - **Fotos:** Die Genauigkeit hängt davon ab, wie senkrecht fotografiert und
   wie sorgfältig geklickt wurde. In einem Testbild wich der Maßstab zwischen
   zwei Linealen um knapp 1 % ab.
-- **macOS, Einstellungen beim Beenden:** Manche FreeCAD-Versionen schreiben
-  unter macOS beim Beenden ihre Einstellungen nicht und stürzen zuletzt ab;
-  Fenster- und Leistenanordnung gehen dann verloren. Das Addon sichert die
-  Einstellungen deshalb beim Beenden selbst und beendet den Prozess danach
-  sofort. Abschalten: in den FreeCAD-Parametern unter
-  `BaseApp/Preferences/Mod/GridfinityStudio` den Wert `SaveSettingsOnExit`
-  auf `false` setzen.
-- **Zurück-Knopf in Part Design:** Das Addon fügt der Part-Design-Leiste
-  „Helper Features“ einen Knopf hinzu.
 - **Ältere Dateien:** Dateien aus Versionen bis 0.11 haben deutsche
   Auswahlwerte. Sie werden beim Öffnen in die englischen umgesetzt.
 

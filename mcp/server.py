@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """MCP server for Gridfinity Studio.
 
 Connects an AI program (Claude Code, Claude Desktop or any other program
@@ -22,7 +23,7 @@ import socket
 import sys
 
 NAME = "gridfinity-studio"
-VERSION = "0.15.3"
+VERSION = "0.15.4"
 FILE_NAME = "GridfinityStudio_mcp.json"
 
 

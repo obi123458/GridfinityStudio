@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """KI-Zugang zu Gridfinity Studio.
 
 Ein KI-Programm (über den MCP-Server im Ordner ``mcp``) kann damit Bins
@@ -30,10 +31,7 @@ import FreeCAD as App
 import FreeCADGui as Gui
 from PySide import QtCore, QtGui, QtWidgets
 
-try:
-    from PySide import QtNetwork
-except ImportError:                      # ältere Zwischenschicht
-    from PySide6 import QtNetwork
+from PySide import QtNetwork
 
 from . import features as f
 from . import tools
@@ -108,10 +106,18 @@ class Bridge(QtCore.QObject):
             json.dump({"port": self.server.serverPort(), "token": self.token,
                        "pid": os.getpid()}, fh)
         os.chmod(path, 0o600)
+        app = QtWidgets.QApplication.instance()
+        if app is not None and not getattr(self, "_quit_hooked", False):
+            app.aboutToQuit.connect(self._on_quit)   # Zugangsdatei entfernen
+            self._quit_hooked = True
         App.Console.PrintMessage(
             tr("Gridfinity Studio: KI-Zugang eingeschaltet (nur dieser "
             "Rechner, Port %d)\n") % self.server.serverPort())
         self.changed.emit()
+
+    def _on_quit(self):
+        if self.running():
+            self.stop()
 
     def stop(self):
         if self.server is not None:

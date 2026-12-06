@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Gridfinity Studio: Arbeitsbereich für FreeCAD."""
 
 import FreeCADGui as Gui
@@ -29,11 +30,4 @@ class GridfinityStudioWorkbench(Gui.Workbench):
         return "Gui::PythonWorkbench"
 
 
-def _register_switch():
-    # eigener Namensraum: InitGui.py wird ohne Modul ausgeführt
-    from gfstudio import switch
-    switch.register()
-
-
-_register_switch()
 Gui.addWorkbench(GridfinityStudioWorkbench())

@@ -109,10 +109,6 @@ by a password and runs no foreign code. More in the
 - **Not checked:** The hole sizes of the holders, pockets from photos, wall
   patterns, the weighted and the screw-together baseplate have not been
   printed. Other printers and materials may need different clearances.
-- **Changes outside its own workbench:** The addon adds a back button to the
-  Part Design toolbar and, on macOS, saves the FreeCAD settings on exit
-  itself (can be switched off, see the manual). Because of these two points
-  it does not currently meet the rules of the official addon index.
 
 More quirks are listed in the
 [manual](docs/Manual.md#7-limits-and-known-quirks).

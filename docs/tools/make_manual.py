@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Writes docs/Manual.md (English) and docs/Handbuch.md (German).
 
 The property tables are read from the addon itself, so they are complete.
@@ -635,8 +636,7 @@ you add your own sketches, pockets and pads.
 - The body is linked to the part: if you later change cells or height, your
   own shapes are rebuilt.
 - The original part is hidden but stays adjustable.
-- **Back to Gridfinity Studio** in the Part Design toolbar “Helper Features”
-  takes you back.
+- To get back, choose **Gridfinity Studio** in the workbench selector.
 - Place first, then edit: if the part is moved afterwards, your sketches do
   not follow.
 
@@ -733,14 +733,6 @@ to ask, or you state it.
 - **Photos:** Accuracy depends on how straight the photo was taken from
   above and how carefully the points were clicked. In a test picture the
   scale differed by just under 1 % between two rulers.
-- **macOS, settings on exit:** Some FreeCAD versions do not write their
-  settings when quitting on macOS and crash at the very end; window and
-  toolbar layout are then lost. The addon therefore saves the settings on
-  exit itself and ends the process immediately afterwards. To switch this
-  off, set `SaveSettingsOnExit` to `false` in the FreeCAD parameters under
-  `BaseApp/Preferences/Mod/GridfinityStudio`.
-- **Back button in Part Design:** The addon adds a button to the Part Design
-  toolbar “Helper Features”.
 - **Older files:** Files from versions up to 0.11 have German selection
   values. They are converted to the English ones when opened.
 
@@ -1266,8 +1258,8 @@ bringst du eigene Skizzen, Taschen und Aufsätze an.
 - Der Body hängt am Teil: Änderst du später Felder oder Höhe, rechnen deine
   eigenen Formen neu.
 - Das ursprüngliche Teil wird ausgeblendet, bleibt aber einstellbar.
-- Über **Zurück zu Gridfinity Studio** in der Part-Design-Leiste „Helper
-  Features“ kommst du zurück.
+- Zurück kommst du über die Auswahl des Arbeitsbereichs: dort **Gridfinity
+  Studio** wählen.
 - Erst platzieren, dann bearbeiten: Wird das Teil nachträglich verschoben,
   wandern deine Skizzen nicht mit.
 
@@ -1368,15 +1360,6 @@ danach fragen oder du gibst sie vor.
 - **Fotos:** Die Genauigkeit hängt davon ab, wie senkrecht fotografiert und
   wie sorgfältig geklickt wurde. In einem Testbild wich der Maßstab zwischen
   zwei Linealen um knapp 1 % ab.
-- **macOS, Einstellungen beim Beenden:** Manche FreeCAD-Versionen schreiben
-  unter macOS beim Beenden ihre Einstellungen nicht und stürzen zuletzt ab;
-  Fenster- und Leistenanordnung gehen dann verloren. Das Addon sichert die
-  Einstellungen deshalb beim Beenden selbst und beendet den Prozess danach
-  sofort. Abschalten: in den FreeCAD-Parametern unter
-  `BaseApp/Preferences/Mod/GridfinityStudio` den Wert `SaveSettingsOnExit`
-  auf `false` setzen.
-- **Zurück-Knopf in Part Design:** Das Addon fügt der Part-Design-Leiste
-  „Helper Features“ einen Knopf hinzu.
 - **Ältere Dateien:** Dateien aus Versionen bis 0.11 haben deutsche
   Auswahlwerte. Sie werden beim Öffnen in die englischen umgesetzt.
 

@@ -2,9 +2,9 @@
 
 ## 0.15.2 – 2026-12-06
 
-- `package.xml` lists numpy, scipy, matplotlib and contourpy as optional
-  Python packages, so the Addon Manager can check them (needed only for the
-  photo functions)
+- `package.xml` lists numpy, scipy and matplotlib as optional Python
+  packages, so the Addon Manager can check them (needed only for the photo
+  functions; contourpy comes with matplotlib)
 
 ## 0.15.1 – 2026-12-06
 

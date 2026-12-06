@@ -15,7 +15,6 @@
   <depend type="python" optional="true">numpy</depend>
   <depend type="python" optional="true">scipy</depend>
   <depend type="python" optional="true">matplotlib</depend>
-  <depend type="python" optional="true">contourpy</depend>
   <tag>gridfinity</tag>
   <tag>3d-printing</tag>
   <tag>organizer</tag>

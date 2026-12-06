@@ -40,8 +40,9 @@ beiden Sprachen englisch. Die Kommentare im Code sind deutsch.
 
 ## Voraussetzungen
 
-- FreeCAD 1.0 oder neuer. Entwickelt und getestet wurde mit FreeCAD 26.3 unter
-  macOS; auf Windows und Linux ist das Addon nicht ausprobiert.
+- FreeCAD 1.0 oder neuer. Entwickelt wurde mit FreeCAD 26.3 unter macOS;
+  unter Windows 10 mit FreeCAD 26.3 laufen alle automatischen Tests ebenfalls
+  durch. Unter Linux ist das Addon nicht ausprobiert.
 - Für „Vertiefung nach Foto“ mit Seitenprofil und für den Ausschnitt-Bin:
   numpy, scipy, matplotlib und contourpy. Die offiziellen FreeCAD-Pakete
   bringen sie mit.
@@ -58,8 +59,10 @@ git clone https://github.com/obi123458/GridfinityStudio.git
 
 Den Ordner findest du in der Python-Konsole von FreeCAD mit
 `FreeCAD.getUserAppDataDir()`; darin liegt `Mod`. Unter macOS ist das zum
-Beispiel `~/Library/Application Support/FreeCAD/v1-1/Mod`. Danach FreeCAD neu
-starten und den Arbeitsbereich **Gridfinity Studio** wählen.
+Beispiel `~/Library/Application Support/FreeCAD/v1-1/Mod`, unter Windows
+`%APPDATA%\FreeCAD\v26-3\Mod` (gibt es `Mod` noch nicht, legst du den Ordner
+an). Danach FreeCAD neu starten und den Arbeitsbereich **Gridfinity Studio**
+wählen.
 
 ## Erste Schritte
 
@@ -77,6 +80,9 @@ eintragen, zum Beispiel in Claude Code:
 ```bash
 claude mcp add gridfinity-studio -- python3 /PFAD/ZU/GridfinityStudio/mcp/server.py
 ```
+
+Der Server braucht nur ein normales Python 3 ohne Zusatzpakete. Unter Windows
+heißt der Aufruf je nach Installation `python3`, `python` oder `py`.
 
 Der Zugang ist standardmäßig aus, gilt nur auf dem eigenen Rechner, ist mit
 einem Kennwort gesichert und führt keinen fremden Code aus. Näheres im
@@ -120,6 +126,15 @@ mitbringt; für den zweiten wählt `GFS_LANG=en` oder `GFS_LANG=de` die
 Sprache. Der dritte listet Oberflächentexte, denen noch die englische
 Übersetzung fehlt. Bilder und Handbücher lassen sich mit den Skripten in
 `docs/tools` neu erzeugen.
+
+Unter Windows laufen dieselben Tests in Git Bash; das Oberflächen-Skript
+findet FreeCAD unter `C:\Program Files\FreeCAD …` selbst:
+
+```bash
+"/c/Program Files/FreeCAD 26.3/bin/python.exe" tests/test_geometry.py
+"/c/Program Files/FreeCAD 26.3/bin/python.exe" tests/test_document.py
+bash tests/run_gui_tests.sh
+```
 
 ## Entstehung
 

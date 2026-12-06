@@ -45,6 +45,8 @@ def build(lang):
         if v is None:
             return "–"
         s = str(v)
+        if s == f.DEFAULT_FONT:        # gleiches Handbuch auf jedem System
+            s = f.FONT_CANDIDATES[0]
         return os.path.basename(s) if s.startswith("/") else (s or W["empty"])
 
     def table(kind):

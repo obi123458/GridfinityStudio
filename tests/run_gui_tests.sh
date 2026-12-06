@@ -9,6 +9,14 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 FREECAD="${FREECAD:-/Applications/FreeCAD.app/Contents/Resources/bin/freecad}"
+case "$(uname -s)" in        # Windows (Git Bash): neuestes installiertes FreeCAD
+  MINGW*|MSYS*|CYGWIN*)
+    if [ ! -x "$FREECAD" ]; then
+      for f in "/c/Program Files"/FreeCAD*/bin/freecad.exe; do
+        [ -x "$f" ] && FREECAD="$f"
+      done
+    fi ;;
+esac
 PYTHON="${PYTHON:-python3}"
 OUT="$(mktemp -d)"
 TESTS="${*:-test_commands test_panel test_part_design test_photo_sketch test_photo_side test_photo_snap test_photo_mouse test_photo_tools test_menus mcp}"

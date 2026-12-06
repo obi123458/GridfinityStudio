@@ -40,8 +40,9 @@ languages. Code comments are in German.
 
 ## Requirements
 
-- FreeCAD 1.0 or newer. Developed and tested with FreeCAD 26.3 on macOS; the
-  addon has not been tried on Windows or Linux.
+- FreeCAD 1.0 or newer. Developed with FreeCAD 26.3 on macOS; on Windows 10
+  with FreeCAD 26.3 all automatic tests pass as well. The addon has not been
+  tried on Linux.
 - For “Pocket from photo” with a side profile and for the cutout bin: numpy,
   scipy, matplotlib and contourpy. The official FreeCAD packages include
   them.
@@ -58,8 +59,9 @@ git clone https://github.com/obi123458/GridfinityStudio.git
 
 You find the folder in FreeCAD's Python console with
 `FreeCAD.getUserAppDataDir()`; `Mod` is inside it. On macOS this is for
-example `~/Library/Application Support/FreeCAD/v1-1/Mod`. Then restart
-FreeCAD and choose the **Gridfinity Studio** workbench.
+example `~/Library/Application Support/FreeCAD/v1-1/Mod`, on Windows
+`%APPDATA%\FreeCAD\v26-3\Mod` (create `Mod` if it does not exist yet). Then
+restart FreeCAD and choose the **Gridfinity Studio** workbench.
 
 ## First steps
 
@@ -77,6 +79,9 @@ program, for example in Claude Code:
 ```bash
 claude mcp add gridfinity-studio -- python3 /PATH/TO/GridfinityStudio/mcp/server.py
 ```
+
+The server needs only a plain Python 3 without extra packages. On Windows the
+command is `python3`, `python` or `py`, depending on the installation.
 
 The access is off by default, works on your own computer only, is protected
 by a password and runs no foreign code. More in the
@@ -117,6 +122,15 @@ The first two run without a user interface, with the Python that ships with
 FreeCAD; set `GFS_LANG=en` or `GFS_LANG=de` for the second one. The third
 lists interface texts that still lack an English translation. Pictures and
 manuals can be regenerated with the scripts in `docs/tools`.
+
+On Windows the same tests run in Git Bash; the GUI script finds FreeCAD under
+`C:\Program Files\FreeCAD …` by itself:
+
+```bash
+"/c/Program Files/FreeCAD 26.3/bin/python.exe" tests/test_geometry.py
+"/c/Program Files/FreeCAD 26.3/bin/python.exe" tests/test_document.py
+bash tests/run_gui_tests.sh
+```
 
 ## How it was made
 

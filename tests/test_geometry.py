@@ -105,7 +105,7 @@ for k in range(4):
 for st in ("hex", "grid", "slots"):
     sh, dt = timed(g.make_bin, B(nx=2, ny=2, height_units=6, pattern=True, pattern_style=st))
     check("Bin Muster %s (%.1fs)" % (st, dt), sh, vol_max=g.make_bin(B(nx=2, ny=2, height_units=6)).Volume - 300)
-FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
+from gfstudio.features import DEFAULT_FONT as FONT  # noqa: E402  (Arial je nach System)
 plainb = g.make_bin(B(nx=2, ny=1, height_units=4))
 tb = g.make_bin(B(nx=2, ny=1, height_units=4, text="M3 x 10", text_font=FONT))
 check("Bin Textgravur", tb, vol_max=plainb.Volume - 3, vol_min=plainb.Volume - 80)

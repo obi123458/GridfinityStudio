@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.1 – 2026-12-06
+
+- Tested on Windows 10 with FreeCAD 26.3: all headless, GUI and MCP tests
+  pass; the MCP server also runs with a plain Windows Python
+- Geometry test uses the system's default font instead of a fixed macOS path
+- `tests/run_gui_tests.sh` finds FreeCAD on Windows by itself (Git Bash)
+- `docs/tools/make_manual.py` writes the same manuals on every system
+- README: Mod folder, MCP server and tests on Windows
+
 ## 0.15.0 – 2026-12-06
 
 - Click-in labels: `LabelSocket` puts a socket for Cullenect labels

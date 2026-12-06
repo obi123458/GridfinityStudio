@@ -1,0 +1,99 @@
+# Changelog
+
+## 0.15.0 – 2026-12-06
+
+- Click-in labels: `LabelSocket` puts a socket for Cullenect labels
+  (36 × 11 × 1.2 mm) into the label tabs
+- Sliding lid: lip style `Sliding lid` for bins and a matching lid
+- Split baseplate: connector `Dovetail`, `Butterfly` (loose keys) or `None`;
+  with `ScrewTogether` the cut edges get screw holes instead
+- Default font for engravings is found on Windows and Linux as well
+- GUI and MCP tests are part of the repository (`tests/run_gui_tests.sh`)
+
+## 0.14.0 – 2026-12-06
+
+- Bins in L, T, U or other shapes: `SkipCells` leaves out cells of the grid;
+  a matching lid is made the same way, and other bins are placed into the
+  cells left out
+- Half cells: `HalfX` and `HalfY` make a bin or lid half a cell larger,
+  for example 2.5 × 1.5
+- Quick panel: fields for half cells and for the cells to leave out
+
+## 0.13.0 – 2026-12-06
+
+- Magnet holes in bins and baseplates: plain, crush ribs (press fit) or
+  chamfered; bins also with side-insert magnets and printable (supportless)
+  magnet-plus-screw holes
+- Efficient floor for bins: the interior reaches into the feet
+- Finger cutout in any wall (`CutoutWalls`)
+- Finger scoops across pockets: in “Pocket from photo” as their own sketch
+  and pocket, in the cutout bin with `FingerScoops`
+- Baseplates: style `Weighted` with pockets for weights, `ScrewTogether`
+  for joining plates with M3 screws, `PartialCells` to fill the remaining
+  drawer space with cut-off cells
+- Quick panel: check boxes for magnet and screw holes
+
+## 0.12.0 – 2026-12-05
+
+- Interface in English and German, following FreeCAD's language setting
+- Choices of selection properties and internal object names are now English;
+  files from older versions are converted when opened
+- English manual and README; pictures in both languages, light and dark
+- New example photo
+
+## 0.11.0
+
+- AI access through MCP: switch in FreeCAD and server in `mcp/server.py`
+- Manual with pictures
+- Saving the settings on exit can be switched off
+
+## 0.10
+
+- Pocket from photo creates a Part Design body with sketch and pocket
+- Gap between the objects in a shared bin is adjustable
+- Soft curves: long edges stay straight, short edges between long ones
+  become arcs, nothing overshoots the points
+
+## 0.9
+
+- Several objects in one photo, in a shared bin or one bin each
+
+## 0.8
+
+- Side photo for the shape of the underside
+- Settings are saved on exit on macOS
+
+## 0.7
+
+- Pocket from photo with ruler and outline tracing
+- Outlines close automatically at the start point
+- Pockets without steps along slanted edges
+
+## 0.6
+
+- Edit in Part Design, with a back button
+
+## 0.5
+
+- Ready-made holders, rectangular holes, label text, duplicate, fill free
+  cells
+- Toolbars and menu split into Bins, Baseplate and Other
+
+## 0.4
+
+- New bins take free cells, preferably on a baseplate
+
+## 0.3
+
+- Quick panel for cells, height and compartments right after creation
+
+## 0.2
+
+- Lip style, custom compartment split, slots with loose dividers, wall
+  patterns, text engraving
+- Baseplate with rim, connectors for open plates
+
+## 0.1
+
+- Bin, parts bin, hole bin, cutout bin, lid, baseplate, baseplate for
+  drawer, split, arrange, print list, export

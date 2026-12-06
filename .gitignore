@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.FCBak
+
+# eigene Arbeitsdateien, nicht Teil des Addons
+/Beispiel.FCStd
+/Foto-*.FCStd
+/Vorschau_*.png
+/Test_*.png
+/Testfoto_*.jpg
+/user.cfg.*
+
+# Protokolle der Bilderzeugung
+docs/images/*/*/_log.txt

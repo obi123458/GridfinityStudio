@@ -7,7 +7,7 @@ photo of your tools. All parts stay adjustable.
 
 *Deutsche Fassung: [README.de.md](README.de.md)*
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/dark/photo_result_iso.png"><img src="docs/images/en/light/photo_result_iso.png" alt="Bin with four pockets, created from a photo" width="640"></picture>
+![Bin with four pockets, created from a photo](docs/images/en/light/photo_result_iso.png)
 
 > **Programmed with an AI.** This addon was programmed with Claude (Claude
 > Fable 5.2, through Claude Code). A human set the requirements and tried the
@@ -29,7 +29,7 @@ photo of your tools. All parts stay adjustable.
 Every function is described with pictures in the
 **[manual](docs/Manual.md)**.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/en/dark/photo_several.jpg"><img src="docs/images/en/light/photo_several.jpg" alt="Photo window with four traced tools" width="640"></picture>
+![Photo window with four traced tools](docs/images/en/light/photo_several.jpg)
 
 ## Language
 
@@ -49,8 +49,20 @@ languages. Code comments are in German.
 
 ## Installation
 
-The addon is not in FreeCAD's Addon Manager. Install it by hand into the Mod
-folder of your FreeCAD user directory:
+The addon is not in FreeCAD's official addon list yet, but the Addon Manager
+can install it from this repository:
+
+1. In FreeCAD open the preferences, page **Addon Manager**, and add an entry
+   under **Custom repositories**: URL
+   `https://github.com/obi123458/GridfinityStudio`, branch `main`.
+2. Open **Tools → Addon Manager**, search for “Gridfinity”, open
+   **GridfinityStudio** and click **Install**.
+3. Restart FreeCAD and choose the **Gridfinity Studio** workbench.
+
+The Addon Manager also offers later versions as updates.
+
+Alternatively install it by hand into the Mod folder of your FreeCAD user
+directory:
 
 ```bash
 cd "PATH/TO/YOUR/FreeCAD/Mod"

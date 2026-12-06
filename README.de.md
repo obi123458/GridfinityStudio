@@ -7,7 +7,7 @@ Foto deiner Werkzeuge entstehen. Alle Teile bleiben einstellbar.
 
 *English version: [README.md](README.md)*
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/dark/photo_result_iso.png"><img src="docs/images/de/light/photo_result_iso.png" alt="Bin mit vier Vertiefungen, aus einem Foto erzeugt" width="640"></picture>
+![Bin mit vier Vertiefungen, aus einem Foto erzeugt](docs/images/de/light/photo_result_iso.png)
 
 > **Mit einer KI programmiert.** Dieses Addon wurde mit Claude programmiert
 > (Claude Fable 5.2, über Claude Code). Ein Mensch hat die Anforderungen
@@ -29,7 +29,7 @@ Foto deiner Werkzeuge entstehen. Alle Teile bleiben einstellbar.
 
 Jede Funktion ist im **[Handbuch](docs/Handbuch.md)** mit Bildern beschrieben.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/de/dark/photo_several.jpg"><img src="docs/images/de/light/photo_several.jpg" alt="Foto-Fenster mit vier nachgezeichneten Werkzeugen" width="640"></picture>
+![Foto-Fenster mit vier nachgezeichneten Werkzeugen](docs/images/de/light/photo_several.jpg)
 
 ## Sprache
 
@@ -49,8 +49,20 @@ beiden Sprachen englisch. Die Kommentare im Code sind deutsch.
 
 ## Installation
 
-Das Addon steht nicht im Addon-Manager von FreeCAD. Du installierst es von
-Hand in den Mod-Ordner deines FreeCAD-Benutzerverzeichnisses:
+Das Addon steht noch nicht in der offiziellen Addon-Liste von FreeCAD, der
+Addon-Manager kann es aber aus diesem Repository installieren:
+
+1. In FreeCAD die Einstellungen öffnen, Seite **Addon-Manager**, und unter
+   **Benutzerdefinierte Repositorien** einen Eintrag hinzufügen: URL
+   `https://github.com/obi123458/GridfinityStudio`, Zweig `main`.
+2. **Werkzeuge → Addon-Manager** öffnen, nach „Gridfinity“ suchen,
+   **GridfinityStudio** öffnen und auf **Installieren** klicken.
+3. FreeCAD neu starten und den Arbeitsbereich **Gridfinity Studio** wählen.
+
+Spätere Versionen bietet der Addon-Manager als Aktualisierung an.
+
+Alternativ installierst du es von Hand in den Mod-Ordner deines
+FreeCAD-Benutzerverzeichnisses:
 
 ```bash
 cd "PFAD/ZU/DEINEM/FreeCAD/Mod"
